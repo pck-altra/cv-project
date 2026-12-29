@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>循迹 · 视频证据工作台</title><link rel="icon" href="data:,"><link rel="stylesheet" href="ui.css"></head>
+<body>
+<header><div class="brand"><i></i>循迹 <span>视频证据工作台</span></div><div id="health">连接本地服务中…</div><label class="upload">＋ 导入视频<input type="file" id="file" accept="video/*" hidden></label></header>
+<main>
+<nav id="scenes" aria-label="选择场景"></nav>
+<div class="desk">
+<section class="left">
+<div class="bar"><h1 id="title">视频</h1><output id="clock">0.00 s</output></div>
+<video id="video" controls muted playsinline preload="auto"></video>
+<div class="bar samplebar"><h2>语义采样</h2><select id="policy" aria-label="采样策略"><option value="active">主动采样</option><option value="uniform">等间隔采样</option></select><span id="counter"></span></div>
+<div id="bars" aria-label="逐帧采样分数"></div>
+<p class="hint" id="score">播放视频，或直接分析至片尾。选中柱形可查看每个候选帧的评分。</p>
+<div id="frames" class="frames"></div>
+<details id="memory"><summary>分层记忆</summary><div id="groups"></div></details>
+</section>
+<section class="right">
+<div class="bar"><h2>视频问答</h2><button id="reproduce">回放实测记录</button></div>
+<form id="form">
+<textarea id="question" rows="2" maxlength="400" aria-label="自定义问题" required></textarea>
+<div class="bar actions"><label><input id="deep" type="checkbox"> 逐条回看</label><button id="now" type="button">问到此刻</button><button class="primary" id="full" type="submit">分析至片尾 →</button></div>
+</form>
+<div id="notice" role="status"></div>
+<div class="bar tracebar"><h2>处理过程</h2><small id="mode"></small><button id="export" disabled>导出记录</button></div>
+<div id="trace"><p class="empty">提问后，这里会依次显示输入画面、初始回答、原子事实、独立核验和回看结论。</p></div>
+</section></div>
+<footer>本机视觉分析 · CLIP ViT-B/32 与 Qwen3-VL 2B　｜　只使用视频画面，未分析声音。模型核验可能出错，点击证据可查看原图与时间。</footer>
+</main>
+<dialog id="dialog"><button id="close">关闭 ✕</button><img id="large" alt="证据帧"><p id="caption"></p></dialog>
+<script src="ui.js"></script></body></html>
