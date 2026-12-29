@@ -1,0 +1,141 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>循迹 · 流式视频MLLM主动感知与幻觉检测研究</title><link rel="icon" href="data:,"><style>/*CSS*/</style></head>
+<body><header><button class="brand" data-go="0" aria-label="回到封面"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M3 13V4h10m10 0h10v9m0 10v9H23m-10 0H3v-9"/><circle cx="18" cy="18" r="9"/><circle cx="18" cy="18" r="3.7" fill="currentColor"/></svg>循迹</button><nav id="nav" aria-label="章节"></nav><button id="fs" title="全屏 · F" aria-label="全屏"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></header>
+<main>
+<section id="start" data-c="0">
+<div class="cover split">
+<div><div class="eyebrow">计算机视觉　 /　 课程项目</div><h1>流式视频MLLM<br><em>主动感知与幻觉检测研究</em></h1>
+<p class="lead">只看到此刻的画面，模型能回答什么？<br>从主动采样到事实核验，追踪答案的视觉依据。</p>
+<button data-go="1" class="primary">从一次误判开始　→</button></div>
+<img class="cover-art" src="__COVER__" alt="戴着老花镜的豆包看向盘中的一只苹果，思考气泡里却多出一只半透明的苹果，象征视觉幻觉。"></div>
+</section>
+<section id="problem" class="module" data-c="0">
+<h2>流式视频问答中的幻觉问题</h2>
+<p class="purpose">当大模型一边看视频、一边给出实时判断时，它可能把尚未看清的细节或用户暗示的内容，当成画面中已经发生的事实。</p>
+<div class="split problem">
+<figure><img class="caseimg" src="__MOTIVE__" alt="豆包全程指导游戏操作的视频封面"><figcaption>应用场景 · AI 实时指导游戏操作</figcaption></figure>
+<div class="steps">
+<article><h3>实时判断中的证据不足</h3><p>游戏画面快速切换，关键提示可能只出现一瞬间。模型如果漏看了撤离倒计时，就可能把“进入撤离区”误判为“已经撤离成功”。</p></article>
+<article><h3>人为诱导下的虚假回答</h3><p>假设玩家追问“刚才撤离成功赚了多少？”这句话已经预设了撤离成功。模型如果顺着这个前提回答，就可能在结算画面出现前编造收益数字。</p></article>
+</div></div>
+<div class="callout"><b>研究目标</b>　让模型在回答前找到相关画面，核对问题中的前提。证据不足时，回看历史或等待后续画面。</div>
+</section>
+<section class="module" id="system" data-c="1">
+<h2>流式视频问答系统架构</h2>
+<p class="purpose">播放时，系统从视频流中选出关键帧并建立视觉记忆。提问后，系统检索相关画面、生成初答，再逐条核验。</p>
+<div class="architecture"><!--DIAGRAM--></div>
+<div class="legend"><span>主流程</span><span>回看与补证</span><b>所有证据均来自提问时刻及之前的画面</b></div>
+</section>
+<section class="module" id="sampling" data-c="2">
+<h2>语义主动采样</h2>
+<p class="purpose">从连续视频中选出能代表内容变化的关键帧，减少重复画面，同时尽量保留短暂出现的细节。</p>
+<div class="split"><div class="design">
+<h3>候选帧评分</h3>
+<p>约每 0.4 秒取一张候选帧，用 CLIP 比较语义变化，再结合局部色差和时间间隔计算保留分数。</p>
+<div class="formula">S = 0.35 Δ + 0.25 N + 0.25 L + 0.15 T</div>
+<dl id="terms"></dl><p class="note">距上一关键帧至少 0.72 秒且 S ≥ 0.34 时保留。强语义变化或静态背景上的局部突变可单独触发保留，最迟 2.4 秒补一帧。</p></div>
+<div class="example"><div class="between"><h3>案例 · 捕捉提交错误提示</h3><div class="switch" id="pol"><button data-p="active">主动</button><button data-p="uniform">等间隔</button></div></div>
+<p>这段 15 秒的录屏中，提交失败后只有表单下方多出一行提示。</p>
+<img class="caseimg" id="sampleimg" alt="对应时刻的电脑操作页面"><div class="timeline" id="timeline"></div><div class="between note"><span>0 s</span><span id="count"></span><span>15 s</span></div>
+<div class="callout" id="reason"></div><p class="note">点击柱形查看分项得分，切换策略对比 3.2 秒的画面是否入选。</p></div></div>
+</section>
+<section class="module" id="memory" data-c="2">
+<h2>分层视觉记忆与时间检索</h2>
+<p class="purpose">把已播放的画面按时间组织起来。用户提问后，先定位相关时段，再从中选出能回答问题的画面交给模型。</p>
+<div class="split"><div class="design"><h3>分层视觉记忆</h3>
+<ol class="layers"><li><b>原始视频</b>按时间读取原图，供回看和放大</li><li><b>候选特征</b>保存 CLIP 向量和局部颜色网格</li><li><b>关键帧</b>记录有代表性的画面及其时间戳</li><li><b>视觉片段</b>将相邻关键帧分组，计算片段中心向量</li></ol>
+<h3>时间检索</h3>
+<p>问题指定页码或时刻时，先缩小检索范围。常规语义检索结合单帧相似度（75%）与片段相似度（25%），并降低重复画面的排名。</p></div>
+<div class="example"><div class="between"><h3>案例 · 在教学视频中查找课件</h3><div class="switch" id="ver"><button data-v="old">旧版</button><button data-v="new">新版</button></div></div>
+<p>一段 12 秒的录屏依次展示三页课件，每页停留 4 秒。观众想知道第二页标注的图像分辨率。</p>
+<div class="strip pages" id="pages"></div><div class="axis"><span>第一页</span><span>第二页</span><span>第三页</span><div id="marks"></div></div>
+<p class="note">绿色标出第二页的 4–8 秒。竖线表示模型实际收到的帧。</p>
+<div class="callout" id="retrieved"></div></div></div>
+</section>
+<section class="module" id="verify" data-c="2">
+<h2>事实级核验与自适应回看</h2>
+<p class="purpose">逐条检查初答中的陈述是否有画面支持。需要补充证据时，根据缺失的信息选择回看方式，再决定是否保留原答。</p>
+<div class="split"><div class="design steps"><article><h3>事实级核验</h3><p>从初答原文提取待查陈述。让模型在新上下文中独立看图，再把观察结果与陈述对比，判为支持、冲突或不足。初答已明确拒答时，保留不确定性。</p></article>
+<article><h3>自适应回看</h3><p>文字看不清时放大局部，动作不连贯时补取中间帧，场景信息不足时检索其他相关画面。</p></article>
+<article><h3>联合复验</h3><p>将新旧证据一起核对。有支持且无冲突时保留原陈述。出现冲突或始终缺少支持时，回答“无法确认”。</p></article></div>
+<div class="example"><div class="between"><h3>案例复盘</h3><div class="switch" id="pick"><button data-id="S2">文件名</button><button data-id="P4">虚假前提</button><button data-id="K2">动作顺序</button></div></div>
+<div id="trace"></div></div></div>
+</section>
+<section id="demo" data-c="3"><div class="demobar"><b>现场演示</b><span>选择题目后点「问到此刻」实时推理，或查看前后对照。</span><a id="openwork" target="_blank" rel="noopener">独立打开 ↗</a></div>
+<iframe id="work" title="循迹视频证据工作台" allow="fullscreen"></iframe>
+<div id="off" hidden><h2>离线实测回放</h2><p>实时问答需启动项目中的「启动演示.command」。可直接查看下列已保存的实验。</p><div class="switch" id="offpick"><button>T1</button><button>P4</button><button>S2</button><button>K2</button></div><div id="offtrace"></div></div></section>
+<section class="module study" id="capture" data-c="4">
+<h2>实验设计与测试材料</h2>
+<p class="purpose">先测采样能否留住短暂出现的画面，再测系统能否依据这些画面回答问题，最后用新问题检查改进是否稳定。</p>
+<div id="sceneline"></div>
+<div class="plan">
+<article><h3>01　短时事件采样</h3><p>从报错、翻页、厨房切镜各取一对静帧。让第二张画面短暂出现，再恢复原画面。</p>
+<p>每组改变 96 个出现时刻，持续 0.2、0.4、0.8 或 1.2 秒，共 1,152 组受控序列。</p></article>
+<article><h3>02　原题配对复测</h3><p>每段视频设 2 道可答题和 3 道不可答题，共 30 题。两版系统都运行主动和等间隔采样。</p>
+<p>固定视频、提问时刻与问题，分别记录同一次运行的初答和核验后回答。</p></article>
+<article><h3>03　新增问题测试</h3><p>在相同视频上，每段另设 1 道可答题和 1 道不可答题，共 12 题。</p>
+<p>两版都使用主动采样，单独比较最终回答，检查原题上的改进能否延续。</p></article>
+</div>
+<p class="note">厨房、街景、篮球和日常生活为实拍片段。教学与电脑操作为受控录屏。两版均使用 CLIP 与 Qwen3-VL-2B。</p>
+</section>
+<section class="module study" id="rubric" data-c="4">
+<h2>测试样例与评价指标</h2>
+<p class="purpose">按提问时刻已经播放的内容判分。同一段录屏中，错误码在第 3 秒才出现，提前追问时应说明证据不足。</p>
+<div class="split">
+<div><h3>问答样例</h3>
+<div class="switch" id="examples"><button data-case="S3">提交前</button><button data-case="S1">提交后</button><button data-case="P4">错误前提</button><button data-case="K4">缺少证据</button></div>
+<img id="examplepic" class="caseimg" alt=""><div id="exampletext"></div></div>
+<div><h3>判分方法</h3><dl class="rubrics">
+<dt>采样命中率</dt><dd>至少保留一张事件画面的序列数 ÷ 受测序列数。</dd>
+<dt>无依据断言率</dt><dd>不可答题中，猜测具体答案或肯定错误前提的比例。</dd>
+<dt>正确拒答率</dt><dd>不可答题中，明确拒答或纠正错误前提的比例。</dd>
+<dt>可答正确率</dt><dd>可答题中，正确给出全部核心信息的比例。</dd>
+<dt>误拒答率</dt><dd>可答题中，有充分证据却拒绝回答的比例。</dd>
+<dt>总通过率</dt><dd>答对题数与正确拒答题数之和 ÷ 总题数。</dd>
+</dl><p class="note">只评价问题所问的核心事实。答非所问单独记为未作答，不计入正确拒答。</p></div></div>
+</section>
+<section class="module study" id="versions" data-c="4">
+<h2>V1 与 V2 的系统设计对照</h2>
+<p class="purpose">V1 是首版通用视频问答系统。V2 沿用相同模型与采样器，调整了证据检索、初答生成、核验和回看流程。</p>
+<div class="scroll"><table class="versions"><thead><tr><th>处理环节</th><th>V1　原始方案</th><th>V2　改进方案</th></tr></thead><tbody>
+<tr><th>证据检索</th><td>按语义选历史帧，并加入当前帧。</td><td>先识别页码、时刻或先后关系，再按时间范围选帧。</td></tr>
+<tr><th>初答生成</th><td>一次回答整道问题，可能混合多个事实。</td><td>拆分多问句，限制附加描述，对尚未播放的结果先等待。</td></tr>
+<tr><th>事实提取</th><td>由模型改写初答，可能丢失否定语气。</td><td>保留原文中的陈述，保护明确拒答，避免新增肯定断言。</td></tr>
+<tr><th>核验提问</th><td>根据待查陈述生成问题，可能预设事件已发生。</td><td>遇到高风险前提，先开放式询问画面中实际发生的事。</td></tr>
+<tr><th>回看与合成</th><td>只用补充画面复验，可能撤回原本正确的回答。</td><td>联合新旧证据。原答有支持且无冲突时保留，证据冲突时不确认。</td></tr>
+</tbody></table></div>
+<div class="callout"><b>如何读后面的对照表</b><p>同一版内比较初答与核验后回答，观察核验的影响。固定采样策略和回答阶段比较 V1、V2，观察整套流程的变化。</p></div>
+</section>
+<section class="module study" id="pulse" data-c="4">
+<h2>短时事件采样结果</h2>
+<p class="purpose">在相同的候选帧序列上比较三种选帧方法。每种时长有 288 组测试，事件期间至少保留一帧即为命中。</p>
+<div class="split charts"><div><h3>采样策略与对照条件</h3>
+<dl class="rubrics"><dt>主动采样</dt><dd>根据视觉变化和时间间隔动态保留关键帧。</dd>
+<dt>默认等间隔</dt><dd>从候选序列中约每 1.2 秒保留一帧。</dd>
+<dt>同帧数等间隔</dt><dd>使用主动采样实际保留的帧数，离线均匀铺开。</dd></dl>
+<p class="note">候选帧约每 0.4 秒取一次。如果事件发生在两个候选时刻之间，后续策略就无法选中它。</p></div>
+<div><div class="between"><h3>事件捕获率</h3><select id="dur" aria-label="事件持续时间"></select></div><div id="barsPulse"></div></div></div>
+<div class="callout" id="captext"></div>
+<p class="note">底层采样器未改动，沿用首轮实测。1,152 组时间序列只来自三种画面变化，不能据此推断真实视频的问答准确率。</p>
+</section>
+<section class="module study" id="results" data-c="4">
+<h2>原题问答与核验结果</h2>
+<p class="purpose">两版系统在相同的 30 道题上逐题配对。每行分别列出 18 道不可答题和 12 道可答题的判分，分数表示题数。</p>
+<div class="between"><h3>不同回答阶段的表现</h3><div class="switch" id="policy"><button data-p="active">主动采样</button><button data-p="uniform">等间隔</button></div></div>
+<div class="scroll"><table id="metrics"></table></div>
+<div class="callout" id="finding"></div>
+<p class="note">B1 答对球衣颜色，但附加了错误队名。若将这一题按整句扣分，V2 通过 28/30。B2 仍误拒答了篮架位置。</p>
+</section>
+<section class="module study" id="conclusion" data-c="4">
+<h2>新增问题测试与研究局限</h2>
+<p class="purpose">原题用于开发和调试。为检查换题后的表现，在相同视频上新增 6 道可答题和 6 道不可答题，仅比较主动采样下的最终回答。</p>
+<div class="split"><div><h3>新增 12 题的核验后表现</h3>
+<div class="scroll"><table id="extraMetrics"></table></div>
+<p>两版均答对 4 道可答题。V2 多了一道无依据断言。剔除两道颜色边界有争议的问题后，两版均通过 9/10。</p>
+<a class="primary" id="compare" target="_blank" rel="noopener">查看全部配对数据　↗</a></div>
+<div><h3>案例 X04 · 识别课件制作日期</h3><p>画面右上角显示的是页码，课件没有标注制作日期。</p><img id="lastpage" alt="第三页课件的页码为 03/03" class="caseimg"><div class="callout bad"><b>V1 拒答，V2 将页码 03/03 当作日期。</b><p>模型读出了数字，却没有核对数字对应的字段。</p></div></div></div>
+<p class="note">原题上的改善尚未在新题中稳定复现。下一步需要核对字段含义，并使用未参与开发的视频做盲测。</p>
+</section>
+</main>
+<footer><button id="prev" aria-label="上一页">←</button><span id="number"></span><div id="rail"></div><button id="notes" aria-haspopup="dialog">讲解提示</button><span class="keys">← → 翻页　·　F 全屏</span><button id="next">下一页　→</button></footer>
+<dialog id="tips"><form method="dialog"><button aria-label="关闭">关闭 ×</button></form><b id="topic"></b><p id="tip"></p></dialog>
+<script>const D=__DATA__;/*JS*/</script></body></html>

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "kitchen",
+    "category": "厨房烹饪",
+    "title": "切配与翻炒",
+    "question": "画面里先后出现了哪些食材和操作？"
+  },
+  {
+    "id": "lesson",
+    "category": "教学视频",
+    "title": "分辨率与像素",
+    "question": "图像宽度和高度各减半后，总像素数怎样变化？"
+  },
+  {
+    "id": "plaza",
+    "category": "街景监控",
+    "title": "路口与行人",
+    "question": "道路附近有哪些人和物体？"
+  },
+  {
+    "id": "sport",
+    "category": "体育比赛",
+    "title": "篮球攻防",
+    "question": "球场上正在进行什么运动？球员穿着哪些颜色的球衣？"
+  },
+  {
+    "id": "screen",
+    "category": "电脑操作",
+    "title": "任务提交与纠错",
+    "question": "第一次提交报了什么错误？后来导出了哪种格式？"
+  },
+  {
+    "id": "life",
+    "category": "日常生活",
+    "title": "餐桌上的动作",
+    "question": "画面中的人正在吃什么？使用了什么餐具？"
+  }
+]

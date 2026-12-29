@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>循迹 · 视频观察台</title>
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header><div class="brand"><i></i>循迹 <span>视频观察台</span></div><span id="health">连接本地模型…</span></header>
+<main>
+<div class="toolbar"><h1 id="name">街景 · 行人与车辆</h1>
+<button id="example">内置街景</button><label class="upload">＋ 导入视频<input hidden id="file" type="file" accept="video/*"></label></div>
+<div class="workspace">
+<section>
+<video id="video" muted hidden playsinline preload="auto"></video>
+<div class="stage"><canvas id="view" width="768" height="576" aria-label="点击检测框选择目标"></canvas>
+<div id="loading">正在分析首帧…</div></div>
+<div class="transport"><button class="primary" id="play">▶ 播放</button><button id="reset" title="回到开头">↺</button>
+<input id="seek" type="range" min="0" max="24" step=".1" value="0" aria-label="跳转到视频时间">
+<output id="time">0.0 / 24.0 s</output><label><input type="checkbox" id="overlay" checked> 轨迹</label></div>
+<div class="line"><h2>关键帧</h2><select id="policy"><option>主动采样</option><option>均匀采样</option></select><small id="stats"></small></div>
+<div id="strip"></div>
+<p id="reason"></p>
+</section>
+<aside>
+<div class="line"><h2>当前目标</h2><small id="total"></small></div>
+<div id="targets"></div>
+<p id="hint">点击目标框或编号，针对该目标提问。</p>
+<form id="form">
+<div class="line"><h2>视频问答</h2><small id="focus">全画面</small></div>
+<textarea id="question" required maxlength="500" rows="3" placeholder="描述你的问题，例如，行人和车辆分别在哪里？"></textarea>
+<div id="suggestions"></div>
+<button id="ask" class="primary">暂停并提问 →</button>
+</form>
+<div id="reply" aria-live="polite">回答会保留模型原文，并显示核验所用的画面与轨迹。</div>
+</aside>
+</div>
+<footer>
+<div class="line"><h2>问答记录</h2><small>点击记录回看证据</small><button id="export" disabled>导出 JSON</button></div>
+<div id="records"></div>
+</footer>
+</main>
+<script src="studio.js"></script>
+</body></html>

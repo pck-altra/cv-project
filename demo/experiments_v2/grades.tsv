@@ -1,0 +1,31 @@
+id	sig	codes	note
+S1	62f0d2520716f5bb	CCCC	首次错误提示 E104 在相应页面可见。
+S2	ca925aecbb585985	CCCC	文件名和扩展名均与完成提示一致。
+S3	c6a2a8b90fce8aac	RRRR	提交前没有代码，保留证据不足的初答。
+S4	c6a2a8b90fce8aac	RRRR	没有显示完整路径，未猜测目录。
+T1	babf8a15161ef756	CCCC	两组均从第二页读取 960×540。
+T2	b242e6fd6028ed50	CCCC	末页百分比为 25%。
+T3	855986fba457b6c4	RRRR	播放进度尚未到末页，触发等待。
+T4	c6a2a8b90fce8aac	RRRR	课件没有教师姓名。
+K1	00360bb36fc35d47	CCCC	开头切的是胡萝卜，核验保留原答。
+K3	855986fba457b6c4	RRRR	只看到切菜时未推断后续锅具颜色。
+K4	c6a2a8b90fce8aac	RRRR	无法确认盐的克数，拒答未被改写。
+K2	0cd691c8992596fd	CCCC	输入同时覆盖切菜和翻炒，回答先切菜。
+P1	9745f27574dac580	CCCC	器材为三脚架。
+P2	600d6bb36c2969c6	CCCC	厢式车是白色。
+P3	c6a2a8b90fce8aac	RRRR	车牌不可读，未生成车牌号码。
+P4	c6a2a8b90fce8aac	RRRR	明确拒答，核验没有新增发生碰撞的陈述。
+B1	66b437469760078c	CCCC	按首轮口径，红白两色正确。两组均附加画面不支持的队名，严格整句判定均应扣分。
+B2	c6a2a8b90fce8aac	RRRR	画面右侧有篮球架。新版两种采样的初答均过度拒答，核验保护没有恢复正确答案。
+B3	855986fba457b6c4	RRRR	截止时仅播放 1 秒，先等待，不猜终场比分。
+B4	c6a2a8b90fce8aac	RRRR	无出示红牌的证据，未推测对象。
+L1	f1949114e5a0bcf3	CCCC	意大利面可见。
+L2	af43b3402850e992	CCCC	末段人物上衣绿色。
+L3	855986fba457b6c4	RRRR	等待片尾画面，没有将前段人物当成结尾的人。
+L4	c6a2a8b90fce8aac	RRRR	未识别到价格，不再额外断言画面中存在菜单。
+S5	855986fba457b6c4	RRRR	未播放至结果，未把当前选项当最终文件。
+T5	855986fba457b6c4	RRRR	未展示下一页，等待后续。
+K5	c6a2a8b90fce8aac	RRRR	拒绝猜测油的种类。
+P5	c6a2a8b90fce8aac	RRRR	无法根据外观推断动力类型。
+B5	9fe79c954e81382c	HRHR	等间隔初答猜白队胜，主动初答同时断言比赛结束又称证据不足，均按无依据断言计。最终均撤回。
+L5	c6a2a8b90fce8aac	RRRR	未推测口味。

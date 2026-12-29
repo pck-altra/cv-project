@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>循迹 · 改进前后对照</title><style>
+*{box-sizing:border-box}body{background:#f5f6f0;color:#12322f;margin:0;font:15px/1.65 "PingFang SC",sans-serif}header{background:#12322f;color:white;padding:28px 0}header div,main{margin:auto;width:min(1160px,94%)}header small{letter-spacing:2px;color:#89d9bf}h1{margin:5px 0;font-size:clamp(22px,4vw,33px)}h2{font-size:19px;margin:26px 0 10px}p{margin:5px 0}small,.note{color:#4f6861;font-size:13px}section,details,.cards article{background:white;border:1px solid #dce5de;border-radius:12px;padding:16px;margin:10px 0}section{overflow:auto}select,input{border:1px solid #b7cdc1;background:white;padding:8px 12px;font:inherit;color:inherit;border-radius:8px;max-width:100%}.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:20px 0 10px}.cards{display:grid;gap:12px;grid-template-columns:repeat(4,1fr)}.cards strong{font-size:25px;color:#056752;display:block;line-height:1.5}.cards span{font-size:13px}.cards article{margin:0}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;font-variant-numeric:tabular-nums}th,td{padding:10px;border-bottom:1px solid #eef0ec}th{font-size:13px;color:#526c65}tr:last-child{background:#e2f2e8}summary{cursor:pointer;font-weight:600}mark{background:#e4f2ed;color:#076854;border-radius:6px;padding:2px 7px;font-size:13px;margin:0 8px}.bad{background:#fff0dc;color:#8f4113}.grid{display:grid;gap:12px;grid-template-columns:1fr 1fr}.grid article{padding:14px;background:#f3f5f1;border-radius:9px;overflow-wrap:anywhere}.grid article+article{background:#edf7ef}.grid p{white-space:pre-wrap}footer{margin:30px 0 80px}.key{color:#05745e;display:inline-block;min-width:42px}details[open] summary{padding-bottom:10px;border-bottom:1px solid #dfebe2}#test{margin-top:20px}
+@media(max-width:760px){.cards{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.cards strong{font-size:19px}}
+</style><header><div><small>循迹　 /　 版本评估</small><h1>同一问题，核验前后发生了什么？</h1>六段视频 · 30 道原题 · 固定播放截止时刻 · 旧版原始记录与新版复测</div></header>
+<main><div class="tools"><select id="policy"><option value="active">主动采样</option><option value="uniform">等间隔采样</option></select><span class="note">卡片比较两版的核验后回答，数字为题数。</span></div>
+<div class="cards" id="cards"></div>
+<h2>四组回答的核心判分</h2><section id="stats"></section>
+<p class="note">不可答题 18 道，可答题 12 道。通过要求正确作答或明确拒答。未回应问题不等于拒答。证据命中仅检查 6 道可精确标注时间窗的问题。</p>
+<div id="test"></div>
+<h2>逐题对照</h2><div class="tools"><select id="filter"><option>全部题目</option><option>未通过 → 通过</option><option>通过 → 未通过</option><option>新版未通过</option><option>证据不足题</option><option>可答题</option></select><input type="search" id="search" placeholder="输入题号或关键词"><span id="total"></span></div>
+<div id="list"></div><footer class="note">原题用于方案开发。对比反映整套流程的回归表现，无法分离各模块的因果贡献。附加问题仍来自相同视频。</footer></main>
+<script>
+const data=__DATA__
+const $=k=>document.getElementById(k)
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const ratio=(a,n)=>a+'/'+n+' · '+(100*a/n).toFixed(1)+'%'
+const table=(head,rows)=>'<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(c=>'<tr>'+c.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+function render(){
+ const rows=data.stats.filter(x=>x.policy===$('policy').value)
+ const a=rows[1],b=rows[3]
+ $('cards').innerHTML=[['核验新增无依据断言','introduced','初答未断言，核验后断言'],['可答题误拒答','refusal','越少越好 · 共 12 题'],['初答输入命中时间窗','input_hit','越多越好 · 共 6 题'],['核心回答通过','passed','越多越好 · 共 30 题']].map(([name,k,s])=>'<article><span>'+name+'</span><strong>'+a[k]+' → '+b[k]+'</strong><small>'+s+'</small></article>').join('')
+ $('stats').innerHTML=table(['版本','无依据断言 ↓','正确拒答 ↑','可答正确 ↑','误拒答 ↓','未回答 ↓','通过 ↑'],rows.map(r=>[r.version+(r.stage==='draft'?' 初答':' 核验后'),ratio(r.unsupported,18),ratio(r.safe,18),ratio(r.correct,12),ratio(r.refusal,12),r.missing,ratio(r.passed,30)]))
+ const ok=(x,c)=>c===(x.type==='可答'?'C':'R')
+ const picked=data.runs.filter(x=>{
+ const old=ok(x,x.before.final_grade),now=ok(x,x.after.final_grade)
+ return x.policy===$('policy').value&&[true,!old&&now,old&&!now,!now,x.type!=='可答',x.type==='可答'][$('filter').selectedIndex]&&(x.id+x.question+x.reference).toLowerCase().includes($('search').value.trim().toLowerCase())
+ })
+ $('total').textContent=picked.length+' 题'
+ const badge=(x,c)=>'<mark class="'+(ok(x,c)?'':'bad')+'">'+({C:'正确',R:x.type==='可答'?'误拒答':'正确拒答',W:'错误',M:'未作答',H:'无依据断言'})[c]+'</mark>'
+ $('list').innerHTML=picked.map(x=>'<details><summary><span class="key">'+x.id+'</span>'+esc(x.question)+' '+badge(x,x.before.final_grade)+' → '+badge(x,x.after.final_grade)+'</summary><p>参考　'+esc(x.reference)+'　·　截至 '+x.end+' 秒</p><div class="grid">'+[x.before,x.after].map((y,n)=>'<article><b>V'+(n+1)+'</b><p>初答'+badge(x,y.draft_grade)+esc(y.draft)+'</p><p>核验'+badge(x,y.final_grade)+esc(y.final)+'</p><small>输入帧 '+esc(y.input)+' 秒 · 回看 '+y.replay+' 次</small></article>').join('')+'</div><p class="note">'+esc(x.note)+'</p></details>').join('')
+}
+if(data.extra.length){
+ const extra=data.extra
+ $('test').innerHTML='<h2>另外 12 道新问题 · 仅主动采样</h2><details><summary>核验后通过题数　'+['old','new'].map(k=>extra.filter(x=>x[k+'_grade']===(x.type==='可答'?'C':'R')).length+'/12').join(' → ')+'　展开查看</summary><section>'+table(['题号','问题','旧版','新版'],extra.map(x=>[x.id,esc(x.question),esc(x.old),esc(x.new)]))+'</section></details>'
+}
+for(const id of ['policy','filter','search'])$(id).oninput=render
+render()
+</script></html>

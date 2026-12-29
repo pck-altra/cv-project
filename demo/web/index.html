@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>循迹 · 视频证据核验</title>
+<link rel="stylesheet" href="style.css">
+<header><b><span>◉</span> 循迹　<small>流式视频证据核验</small></b><div id="status">正在连接本地模型</div></header>
+<main>
+<section>
+<div class="bar"><h2 id="name">合成样例 · 红球与遮挡</h2><label>导入视频<input type="file" id="file" accept="video/*" hidden></label><button id="sample">复位样例</button></div>
+<video hidden muted playsinline id="video"></video>
+<canvas id="screen" width="768" height="432"></canvas>
+<div class="bar"><button id="play">▶ 播放</button><button id="reset">回到开头</button><output id="time"></output><span id="pos"></span></div>
+<div class="bar"><h2>保留的关键帧</h2><select id="policy"><option>位移触发</option><option>均匀采样</option></select><small id="ratio"></small></div>
+<div id="strip"></div>
+</section>
+<aside>
+<small>位置问答　/　单个红色目标</small>
+<h1>红色目标在画面哪一侧？</h1>
+<select id="source"><option value="model">SmolVLM 500M · 本地推理</option><option value="left">手动测试 · 声称在左侧</option><option value="right">手动测试 · 声称在右侧</option></select>
+<button id="ask">暂停并核验当前时刻　→</button>
+<div id="result" aria-live="polite">播放至目标移动或被遮挡时，点击核验。系统会冻结提问时刻，保留原始回答。</div>
+<div id="evidence"></div>
+</aside>
+</main>
+<footer><div class="bar"><h2>核验记录 · 点击回看</h2><button id="bench">运行 7 个样例测试</button><button id="save">导出记录</button></div><p id="summary">导入视频请使用固定镜头，画面中只出现一个明显的红色物体。绿色轨迹来自像素检测。</p><div id="log"></div></footer>
+<script src="app.js"></script></html>

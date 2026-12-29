@@ -1,0 +1,9 @@
+﻿policy,version,stage,unsupported,safe,correct,refusal,wrong,missing,passed,introduced,removed,input_hit,check_hit
+uniform,V1,draft,3,15,11,0,1,0,26,2,1,4,5
+uniform,V1,final,4,13,7,3,2,1,20,2,1,4,5
+uniform,V2,draft,1,17,11,1,0,0,28,0,1,6,6
+uniform,V2,final,0,18,11,1,0,0,29,0,1,6,6
+active,V1,draft,3,15,10,0,2,0,25,2,1,4,4
+active,V1,final,4,11,5,5,2,3,16,2,1,4,4
+active,V2,draft,1,17,11,1,0,0,28,0,1,6,6
+active,V2,final,0,18,11,1,0,0,29,0,1,6,6

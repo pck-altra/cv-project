@@ -1,0 +1,296 @@
+[
+  {
+    "video": "合成样例 · 红球与遮挡",
+    "policy": "位移触发",
+    "time": 1.5,
+    "source": "model",
+    "raw": "Left.",
+    "claim": "left",
+    "answer": "left",
+    "reason": "连续三帧支持原答",
+    "truth": "left",
+    "kept": 2,
+    "total": 16,
+    "keyTime": 1,
+    "recentX": [
+      0.1800011405109489,
+      0.1800011405109489,
+      0.1800011405109489
+    ],
+    "replay": 0,
+    "ms": 324
+  },
+  {
+    "video": "合成样例 · 红球与遮挡",
+    "policy": "位移触发",
+    "time": 2.8,
+    "source": "model",
+    "raw": "Left.",
+    "claim": "left",
+    "answer": "unknown",
+    "reason": "回看后证据不足，暂缓判断",
+    "truth": "left",
+    "kept": 5,
+    "total": 29,
+    "keyTime": 2.8,
+    "recentX": [
+      0.37178819444444444,
+      0.404267723880597,
+      0.435517723880597
+    ],
+    "replay": 3,
+    "ms": 310
+  },
+  {
+    "video": "合成样例 · 红球与遮挡",
+    "policy": "位移触发",
+    "time": 3.4,
+    "source": "model",
+    "raw": "Left.",
+    "claim": "left",
+    "answer": "right",
+    "reason": "依据回看修正",
+    "truth": "right",
+    "kept": 6,
+    "total": 35,
+    "keyTime": 3.2,
+    "recentX": [
+      0.5643882610701108,
+      0.5961112406716418,
+      0.628473823800738
+    ],
+    "replay": 3,
+    "ms": 301
+  },
+  {
+    "video": "合成样例 · 红球与遮挡",
+    "policy": "位移触发",
+    "time": 4.5,
+    "source": "model",
+    "raw": "Right.",
+    "claim": "right",
+    "answer": "right",
+    "reason": "连续三帧支持原答",
+    "truth": "right",
+    "kept": 8,
+    "total": 46,
+    "keyTime": 4,
+    "recentX": [
+      0.8202981913919414,
+      0.8202981913919414,
+      0.8202981913919414
+    ],
+    "replay": 0,
+    "ms": 302
+  },
+  {
+    "video": "合成样例 · 红球与遮挡",
+    "policy": "位移触发",
+    "time": 5.7,
+    "source": "model",
+    "raw": "Left.",
+    "claim": "left",
+    "answer": "unknown",
+    "reason": "回看后证据不足，暂缓判断",
+    "truth": "unknown",
+    "kept": 9,
+    "total": 58,
+    "keyTime": 5,
+    "recentX": [
+      null,
+      null,
+      null
+    ],
+    "replay": 3,
+    "ms": 306
+  },
+  {
+    "video": "合成样例 · 红球与遮挡",
+    "policy": "位移触发",
+    "time": 7.2,
+    "source": "model",
+    "raw": "Right.",
+    "claim": "right",
+    "answer": "right",
+    "reason": "连续三帧支持原答",
+    "truth": "right",
+    "kept": 11,
+    "total": 73,
+    "keyTime": 6.5,
+    "recentX": [
+      0.8202981913919414,
+      0.7885127314814815,
+      0.7558302238805971
+    ],
+    "replay": 0,
+    "ms": 299
+  },
+  {
+    "video": "合成样例 · 红球与遮挡",
+    "policy": "位移触发",
+    "time": 10,
+    "source": "model",
+    "raw": "Left.",
+    "claim": "left",
+    "answer": "left",
+    "reason": "连续三帧支持原答",
+    "truth": "left",
+    "kept": 17,
+    "total": 101,
+    "keyTime": 10,
+    "recentX": [
+      0.1800011405109489,
+      0.1800011405109489,
+      0.1800011405109489
+    ],
+    "replay": 0,
+    "ms": 302
+  },
+  {
+    "video": "合成样例 · 红球与遮挡",
+    "policy": "均匀采样",
+    "time": 1.5,
+    "source": "model",
+    "raw": "Left.",
+    "claim": "left",
+    "answer": "left",
+    "reason": "连续三帧支持原答",
+    "truth": "left",
+    "kept": 4,
+    "total": 16,
+    "keyTime": 1.5,
+    "recentX": [
+      0.1800011405109489,
+      0.1800011405109489,
+      0.1800011405109489
+    ],
+    "replay": 0,
+    "ms": 301
+  },
+  {
+    "video": "合成样例 · 红球与遮挡",
+    "policy": "均匀采样",
+    "time": 2.8,
+    "source": "model",
+    "raw": "Left.",
+    "claim": "left",
+    "answer": "unknown",
+    "reason": "回看后证据不足，暂缓判断",
+    "truth": "left",
+    "kept": 6,
+    "total": 29,
+    "keyTime": 2.5,
+    "recentX": [
+      0.37178819444444444,
+      0.404267723880597,
+      0.435517723880597
+    ],
+    "replay": 3,
+    "ms": 302
+  },
+  {
+    "video": "合成样例 · 红球与遮挡",
+    "policy": "均匀采样",
+    "time": 3.4,
+    "source": "model",
+    "raw": "Left.",
+    "claim": "left",
+    "answer": "right",
+    "reason": "依据回看修正",
+    "truth": "right",
+    "kept": 7,
+    "total": 35,
+    "keyTime": 3,
+    "recentX": [
+      0.5643882610701108,
+      0.5961112406716418,
+      0.628473823800738
+    ],
+    "replay": 3,
+    "ms": 304
+  },
+  {
+    "video": "合成样例 · 红球与遮挡",
+    "policy": "均匀采样",
+    "time": 4.5,
+    "source": "model",
+    "raw": "Right.",
+    "claim": "right",
+    "answer": "right",
+    "reason": "连续三帧支持原答",
+    "truth": "right",
+    "kept": 10,
+    "total": 46,
+    "keyTime": 4.5,
+    "recentX": [
+      0.8202981913919414,
+      0.8202981913919414,
+      0.8202981913919414
+    ],
+    "replay": 0,
+    "ms": 303
+  },
+  {
+    "video": "合成样例 · 红球与遮挡",
+    "policy": "均匀采样",
+    "time": 5.7,
+    "source": "model",
+    "raw": "Left.",
+    "claim": "left",
+    "answer": "unknown",
+    "reason": "回看后证据不足，暂缓判断",
+    "truth": "unknown",
+    "kept": 12,
+    "total": 58,
+    "keyTime": 5.5,
+    "recentX": [
+      null,
+      null,
+      null
+    ],
+    "replay": 3,
+    "ms": 300
+  },
+  {
+    "video": "合成样例 · 红球与遮挡",
+    "policy": "均匀采样",
+    "time": 7.2,
+    "source": "model",
+    "raw": "Right.",
+    "claim": "right",
+    "answer": "right",
+    "reason": "连续三帧支持原答",
+    "truth": "right",
+    "kept": 15,
+    "total": 73,
+    "keyTime": 7,
+    "recentX": [
+      0.8202981913919414,
+      0.7885127314814815,
+      0.7558302238805971
+    ],
+    "replay": 0,
+    "ms": 415
+  },
+  {
+    "video": "合成样例 · 红球与遮挡",
+    "policy": "均匀采样",
+    "time": 10,
+    "source": "model",
+    "raw": "Left.",
+    "claim": "left",
+    "answer": "left",
+    "reason": "连续三帧支持原答",
+    "truth": "left",
+    "kept": 21,
+    "total": 101,
+    "keyTime": 10,
+    "recentX": [
+      0.1800011405109489,
+      0.1800011405109489,
+      0.1800011405109489
+    ],
+    "replay": 0,
+    "ms": 344
+  }
+]

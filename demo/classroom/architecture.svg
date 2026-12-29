@@ -1,0 +1,38 @@
+<svg viewBox="0 0 1200 446" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architectureTitle">
+<title id="architectureTitle">视频按播放进度建立视觉记忆，问题检索证据，模型初答后核验，有需要时回看，最终作答或拒答</title>
+<defs>
+<marker id="end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#147463"/></marker>
+<marker id="back" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#ba492e"/></marker>
+<style>
+.flow text{font:18px 'PingFang SC','Microsoft YaHei',sans-serif;fill:#48605d;text-anchor:middle}
+.flow .cap{font-size:16px;letter-spacing:2px;fill:#147463;text-anchor:start;font-weight:600}
+.flow .head{font-weight:650;font-size:24px;fill:#122f32}
+.flow .box{stroke:#9ab6ad;fill:#fff;stroke-width:1.4;rx:10}
+.flow .wire{fill:none;stroke:#147463;stroke-width:2.4;marker-end:url(#end)}
+.flow .hot{stroke:#ba492e;stroke-dasharray:7 5;marker-end:url(#back)}
+.flow .light{fill:#fff}
+.flow .red{fill:#ad4327}
+</style>
+</defs>
+<g class="flow">
+<rect width="1200" height="446" fill="#f5f6f0" rx="16"/>
+<text x="24" y="32" class="cap">01　随播放进度更新</text>
+<path d="M217 87H262 M482 87H531 M777 87H845 M217 245H262 M482 245H531 M777 245H845 M1043 245H1082 M960 131V162H373V199" class="wire"/>
+<rect class="box" x="24" y="44" width="193" height="87"/><text x="120" y="80" class="head">视频流</text><text x="120" y="109">只读已播放画面</text>
+<rect class="box" x="264" y="44" width="218" height="87"/><text x="373" y="80" class="head">候选帧编码</text><text x="373" y="109">约 0.4 秒 / 帧 · CLIP</text>
+<rect class="box" x="533" y="44" width="244" height="87"/><text x="655" y="80" class="head">语义主动采样</text><text x="655" y="109">四项评分与时间保底</text>
+<rect x="847" y="44" width="314" height="87" rx="10" fill="#134e46"/><text x="1004" y="80" class="head light">分层视觉记忆</text><text x="1004" y="109" class="light">原帧 · 候选特征 · 关键帧 · 片段</text>
+<text x="24" y="182" class="cap">02　收到问题后</text>
+<rect class="box" x="24" y="201" width="193" height="88"/><text x="120" y="237" class="head">用户问题</text><text x="120" y="266">问题与截止时间</text>
+<rect class="box" x="264" y="201" width="218" height="88"/><text x="373" y="237" class="head">时间检索</text><text x="373" y="266">时间范围与语义排序</text>
+<rect class="box" x="533" y="201" width="244" height="88"/><text x="655" y="237" class="head">初答与事实提取</text><text x="655" y="266">Qwen3-VL · 原文分句</text>
+<rect x="847" y="201" width="196" height="88" rx="10" fill="#134e46"/><text x="945" y="237" class="head light">事实级核验</text><text x="945" y="266" class="light">独立观察与比对</text>
+<rect class="box" x="1084" y="201" width="100" height="88"/><text x="1134" y="237" class="head">输出</text><text x="1134" y="266">答 / 拒</text>
+<path class="wire hot" d="M910 289V338H777"/><path class="wire hot" d="M777 384H989V291"/>
+<rect x="533" y="309" width="244" height="92" rx="10" stroke="#ba492e" fill="#fcf0e8"/><text x="655" y="346" class="head red">自适应回看</text><text x="655" y="375" class="red">放大 · 补帧 · 语义回溯</text>
+<text x="840" y="328" class="red">需要补证</text><text x="880" y="373" class="red">新旧证据联合复验</text>
+<path class="wire hot" d="M1161 87H1183V178H505V354H531"/>
+<text x="298" y="346" class="red">从已播放的历史中补取画面</text>
+<path class="wire" d="M553 289V298H520V422H1134V291"/>
+<text x="843" y="416">等待或保留拒答</text>
+</g></svg>
